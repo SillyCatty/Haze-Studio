@@ -1,5 +1,5 @@
 [package]
-name = "haze-capture"
+name = "haze-studio"
 version = "0.1.0"
 description = "Local-first screen capture and editing"
 edition = "2021"

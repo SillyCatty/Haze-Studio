@@ -1,5 +1,5 @@
 # Roadmap
-Haze Capture is a new independent Windows product in development. It does not claim complete parity with another capture suite.
+Haze Studio is a new independent Windows product in development. It does not claim complete parity with another capture suite.
 
 | Area | Alpha implementation | Future or verification needed |
 |---|---|---|

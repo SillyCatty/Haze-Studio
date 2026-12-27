@@ -28,5 +28,5 @@ impl Project{
   let p=Self{schema:1,title,folder:path_text(&path),source:String::new(),proxy:String::new(),segments:vec![],media:Media{width:0,height:0,duration:0.0,audio_tracks:0},trim_start:0.0,trim_end:0.0,speed:1.0,zooms:vec![],blurs:vec![],cuts:vec![],captions:vec![],style:Style::default()};p.save()?;Ok(p)
  }
  pub fn dir(&self)->PathBuf{PathBuf::from(&self.folder)}
- pub fn save(&self)->Result<(),String>{let dir=self.dir();fs::create_dir_all(&dir).map_err(|e|e.to_string())?;let file=dir.join("project.hazecapture.json");let tmp=dir.join(format!("project-{}.tmp",id()));fs::write(&tmp,serde_json::to_string_pretty(self).map_err(|e|e.to_string())?).map_err(|e|e.to_string())?;if let Err(e)=fs::rename(&tmp,&file){return Err(format!("Project could not be saved; recovery file retained: {e}"))}Ok(())}
+ pub fn save(&self)->Result<(),String>{let dir=self.dir();fs::create_dir_all(&dir).map_err(|e|e.to_string())?;let legacy=dir.join("project.hazecapture.json");let modern=dir.join("project.hazestudio.json");let file=if legacy.exists()&&!modern.exists(){legacy}else{modern};let tmp=dir.join(format!("project-{}.tmp",id()));fs::write(&tmp,serde_json::to_string_pretty(self).map_err(|e|e.to_string())?).map_err(|e|e.to_string())?;if let Err(e)=fs::rename(&tmp,&file){return Err(format!("Project could not be saved; recovery file retained: {e}"))}Ok(())}
 }

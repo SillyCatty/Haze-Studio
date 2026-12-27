@@ -1,4 +1,4 @@
-/* Independent local-audio and caption inspector for Haze Capture. */
+/* Independent local-audio and caption inspector for Haze Studio. */
 (() => {
   'use strict';
   function init({getProject, invoke, toast, video = document.getElementById('video'), applySilences, setCaptions}) {

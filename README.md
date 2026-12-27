@@ -1,4 +1,4 @@
-# Haze Capture 
+# Haze Studio 
 Original, local-first screen recording and editing for Windows, built from scratch in **Rust and Tauri**. A companion to [Haze](https://github.com/imnotfisy/Haze).
 
 > Development alpha 0.1. Not a fork and not a feature-parity claim. Source files and previews remain local unless you explicitly share them.
@@ -28,7 +28,7 @@ The test suite uses synthetic media only. It tests proxy, filmstrip thumbnail, p
 [Feature roadmap](ROADMAP.md) distinguishes working alpha functionality from planned features and real-device testing.
 
 ## Privacy and safety
-Explicit user-selected capture; local project folders under Videos/Haze Capture; no account, ads, telemetry, upload or background recording. Only explicit recording tracks left-click positions when enabled. No text is captured as events, but screen pixels may show sensitive material. Verify privacy blurs before sharing.
+Explicit user-selected capture; local project folders under Videos/Haze Studio; no account, ads, telemetry, upload or background recording. Only explicit recording tracks left-click positions when enabled. No text is captured as events, but screen pixels may show sensitive material. Verify privacy blurs before sharing.
 
 ## Related project
 [Haze](https://github.com/imnotfisy/Haze) — the Windows game launcher. A separate opt-in replay add-on is being developed there.
@@ -41,3 +41,6 @@ Scrub smoothly with coalesced preview seeks, drag the video within the output ca
 
 ### Editing, audio and captions
 Mark multiple removed ranges on the cut track, preview playback across them and restore them individually. Audio inspection includes a locally computed waveform and configurable quiet-segment suggestions; one click adds detected quiet periods as recoverable cuts. Import an existing SRT with preview and export retimed subtitle files or burn them into the final video; captions follow trim, speed, and removed intervals. Automatic speech transcription and direct webcam capture are still planned.
+
+### Project compatibility
+New projects are created in Videos/Haze Studio and use project.hazestudio.json. Existing Videos/Haze Capture projects and .hazecapture.json files remain readable and keep their original filenames. The app ID stays unchanged to preserve local settings.

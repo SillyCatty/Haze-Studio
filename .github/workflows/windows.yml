@@ -25,9 +25,9 @@ jobs:
       - name: Upload Windows alpha
         uses: actions/upload-artifact@v4
         with:
-          name: Haze-Capture-Windows-alpha
+          name: Haze-Studio-Windows-alpha
           path: |
-            src-tauri/target/release/haze-capture.exe
+            src-tauri/target/release/haze-studio.exe
             README.md
             ROADMAP.md
             TESTING.md
