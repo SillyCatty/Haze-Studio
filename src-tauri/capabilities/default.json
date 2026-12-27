@@ -1,0 +1,11 @@
+{
+  "identifier": "main",
+  "description": "Local editor and user-triggered native file dialogs only",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "dialog:default"
+  ]
+}

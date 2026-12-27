@@ -1,0 +1,16 @@
+target/
+src-tauri/target/
+node_modules/
+*.mp4
+*.webm
+*.mkv
+*.wav
+*.pgm
+*.hazecapture.json
+*.tmp
+.env
+*.key
+*.pfx
+
+build/
+src-tauri/gen/

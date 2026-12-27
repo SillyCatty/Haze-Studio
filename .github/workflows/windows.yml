@@ -1,0 +1,34 @@
+name: Windows alpha
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Rust
+        run: rustup default stable
+      - name: Install FFmpeg for synthetic tests
+        run: choco install ffmpeg --yes --no-progress
+      - name: Check JavaScript
+        run: node --check ui/app.js
+      - name: Run Rust tests
+        working-directory: src-tauri
+        run: cargo test --locked
+      - name: Build Windows executable
+        working-directory: src-tauri
+        run: cargo build --locked --release
+      - name: Upload Windows alpha
+        uses: actions/upload-artifact@v4
+        with:
+          name: Haze-Capture-Windows-alpha
+          path: |
+            src-tauri/target/release/haze-capture.exe
+            README.md
+            ROADMAP.md
+            TESTING.md
+          if-no-files-found: error
