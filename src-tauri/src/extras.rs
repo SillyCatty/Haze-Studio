@@ -523,10 +523,10 @@ mod tests {
     #[test]
     fn accepts_utf16() {
         let mut bytes = vec![0xff, 0xfe];
-        for word in "1\r\n00:00:00,000 --> 00:00:01,000\r\n???????\r\n".encode_utf16() {
+        for word in "1\r\n00:00:00,000 --> 00:00:01,000\r\nЗдравей\r\n".encode_utf16() {
             bytes.extend_from_slice(&word.to_le_bytes());
         }
-        assert_eq!(parse_srt(&bytes).unwrap()[0].text, "???????");
+        assert_eq!(parse_srt(&bytes).unwrap()[0].text, "Здравей");
     }
 
     #[test]

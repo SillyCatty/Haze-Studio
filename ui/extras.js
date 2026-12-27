@@ -10,7 +10,7 @@
     panel.innerHTML = '<div class="sectionline"></div><label>Waveform &amp; silence</label>' +
       '<p class="muted">Analyze your selected audio track locally. Quiet segments are suggested, never removed automatically. Check the selected track before cutting.</p>' +
       '<label for="extrasTrack">Audio track</label><select id="extrasTrack" aria-label="Audio track"></select>' +
-      '<div class="row"><label for="extrasThreshold">Silence threshold</label><span id="extrasThresholdValue">-42 dB</span></div>' +
+      '<div class="row"><label for="extrasThreshold">Silence threshold</label><span id="extrasThresholdValue">−42 dB</span></div>' +
       '<input type="range" id="extrasThreshold" min="-70" max="-20" value="-42">' +
       '<div class="row"><label for="extrasLength">Minimum pause (s)</label><input id="extrasLength" type="number" min=".1" max="60" step=".1" value=".6"></div>' +
       '<button class="wide" id="extrasAnalyze">Analyze audio</button>' +
@@ -45,7 +45,7 @@
       const row = document.createElement('button');
       row.type = 'button'; row.className = 'extras-listitem';
       const when = document.createElement('span');
-      when.textContent = timeLabel(start)+' - '+timeLabel(end);
+      when.textContent = timeLabel(start)+' – '+timeLabel(end);
       row.append(when);
       if (description) {
         const content = document.createElement('small');
@@ -64,7 +64,7 @@
         return;
       }
       const silences = result.silences || [];
-      summary.textContent = silences.length + ' quiet segment' + (silences.length === 1 ? '' : 's') + ' � ' +
+      summary.textContent = silences.length + ' quiet segment' + (silences.length === 1 ? '' : 's') + ' · ' +
         timeLabel(silences.reduce((sum,s)=>sum+s.end-s.start,0))+' quiet';
       const fragment = document.createDocumentFragment();
       for (const item of silences.slice(0,100)) fragment.append(makeSeekButton(item.start,item.end,'Low audio level'));
@@ -157,7 +157,7 @@
       projectChanged();
       const source=getProject(), expected=key, token=++job;
       activeJob=true;analysisButton.disabled=true;trackSelect.disabled=true;
-      analysisButton.textContent='Analyzing.';summary.textContent='Scanning selected track.';
+      analysisButton.textContent='Analyzing…';summary.textContent='Scanning selected track…';
       try{
         const data = await invoke('analyze_audio',{project:source,options:{
           trackIndex:Number(trackSelect.value),thresholdDb:Number(el('extrasThreshold').value),

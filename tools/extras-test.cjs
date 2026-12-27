@@ -43,7 +43,7 @@ const {chromium}=require(process.env.HAZE_PLAYWRIGHT||'playwright-core');
     await page.locator('#extrasTrack').selectOption('1');
     await page.locator('#extrasAnalyze').click();
     await page.locator('#extrasWave').waitFor();
-    assert.equal(await page.locator('#extrasAudioSummary').textContent(),'1 quiet segment � 0:01.0 quiet');
+    assert.equal(await page.locator('#extrasAudioSummary').textContent(),'1 quiet segment · 0:01.0 quiet');
     assert.equal(await page.evaluate(()=>calls[0].args.options.trackIndex),1);
     await page.locator('#extrasApply').click();
     assert.deepEqual(await page.evaluate(()=>applied),[{start:1,end:2}]);
