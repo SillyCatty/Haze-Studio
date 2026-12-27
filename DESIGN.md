@@ -9,3 +9,5 @@ Haze Capture borrows the visual language of our companion project, [Haze](https:
 - Tool menus must provide keyboard navigation, focus restoration, Escape dismissal, viewport-safe positioning and clear disabled states.
 - Keep primary actions visible; provide secondary edits via context menus. Never remove keyboard accessibility.
 - Target actual signed-off functions before claiming a feature is supported. Preserve user recordings and make every capture explicit.
+
+Frame transformations use normalized stage coordinates rather than device pixels; drag updates are applied at animation-frame cadence, and persistence happens after gestures. Independent edge/corner handles, keyboard arrows and proportional resizing must remain usable without layout thrash.

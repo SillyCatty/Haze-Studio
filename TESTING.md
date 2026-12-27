@@ -14,3 +14,8 @@ Companion: [Haze](https://github.com/imnotfisy/Haze).
 
 ## Graphite UI validation
 A headless Chromium test with a mock Tauri bridge and synthetic WebM verified the Haze palette, icon controls, custom dropdown and Escape/focus restore, custom context menus, zoom duplication/removal/undo, style preset, lightweight mode and viewport-safe placement at 1060×660, with no JS exceptions. Actual WebView2 integration and real capture remain separate validation steps. UI idle work was reduced and thumbnails cached; CPU/RAM improvements have not been benchmarked.
+
+## Motion and editing update
+Synthetic regression: independent top, bottom, left, right and corner resize; drag frame, aspect lock, keyboard controls, responsive scrub; normalized frame geometry used in Rust export. Native synthetic tests also exercise arbitrary cuts, retimed SRT burn-in, free/stretch and contain transforms, waveform/silence analysis, SRT parsing and validation. Browser tests also cover the audio/caption inspector using mock Tauri responses. No live capture was performed.
+
+Latest local run: 9 Rust unit tests passed (including 6 audio/caption tests), the six isolated extras tests also passed, the integrated Chromium UI suite and 16 audio/caption inspector checks passed, and the Windows debug executable compiled. Multi-cut + caption rendering was tested on a synthetic fixture including audio. No real desktop or microphone capture, no GPU performance benchmark, and no new OS compatibility claim.

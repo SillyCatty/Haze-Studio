@@ -38,6 +38,39 @@ assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('lite
 await page.locator('#liteMode').uncheck();
 await page.locator('.railbutton[data-tab=scene]').click();
 await page.locator('.swatch').nth(2).click();await page.locator('.backgrounds').click({button:'right'});await page.getByRole('menuitem',{name:'Save style',exact:true}).click();
+
+// Frame transformation: real pointer gestures plus pure eight-handle constraints.
+await page.locator('#transformToggle').click();
+await page.locator('#transformLayer').waitFor({state:'visible'});
+const readRect=()=>page.evaluate(()=>JSON.parse(JSON.stringify(project.style.frameRect)));
+const pointerDrag=async(selector,dx,dy)=>{const box=await page.locator(selector).boundingBox();assert(box,selector);const x=box.x+box.width/2,y=box.y+box.height/2;await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+dx,y+dy,{steps:9});await page.mouse.up();};
+let rr=await readRect();assert(rr);let w0=rr.width,h0=rr.height,x0=rr.x,y0=rr.y;
+await pointerDrag('#transformLayer',18,10);rr=await readRect();assert(rr.x>x0&&rr.y>y0,'move both axes');
+await pointerDrag('[data-handle=e]',-38,0);let r2=await readRect();assert(r2.width<rr.width&&Math.abs(r2.height-rr.height)<.001,'right only');
+await pointerDrag('[data-handle=n]',0,22);let r3=await readRect();assert(r3.height<r2.height&&Math.abs(r3.width-r2.width)<.001,'top only');
+await pointerDrag('[data-handle=w]',20,0);let r4=await readRect();assert(r4.width<r3.width&&r4.x>r3.x,'left edge');
+await pointerDrag('[data-handle=s]',0,-16);let r5=await readRect();assert(r5.height<r4.height&&Math.abs(r5.x-r4.x)<.001,'bottom edge');
+await page.locator('#transformLock').check();let locked=await readRect();const ratio=locked.width/locked.height;
+await pointerDrag('[data-handle=se]',-35,-18);rr=await readRect();assert(Math.abs(rr.width/rr.height-ratio)<.005,'aspect lock');
+const all=await page.evaluate(()=>{const r={x:.2,y:.2,width:.6,height:.6,fit:'stretch',lockAspect:false};return ['nw','n','ne','e','se','s','sw','w'].map(h=>{const a=window.hazeResizeRect(r,h,.03,.04);return a.x>=0&&a.y>=0&&a.width>=.05&&a.height>=.05&&a.x+a.width<=1.00001&&a.y+a.height<=1.00001})});assert(all.every(Boolean));
+await page.locator('#transformToggle').click();
+await page.waitForFunction(()=>document.getElementById('video').readyState>0);
+const track=await page.locator('#tracks').boundingBox();await page.mouse.move(track.x+track.width*.1,track.y+35);await page.mouse.down();await page.mouse.move(track.x+track.width*.82,track.y+35,{steps:24});await page.mouse.up();const seek=await page.locator('#video').evaluate(v=>v.currentTime);assert(Math.abs(seek-4.1)<.25,'scrub exact end '+seek);
+
+// Integrated multi-cut workflow: mark two original timeline points, restore via context menu and undo.
+await page.locator('#markCut').click();
+await page.locator('#tracks').click({position:{x:track.width*.40,y:35}});
+await page.locator('#markCut').click();
+assert.equal(await page.locator('.cutblock').count(),1);
+const savedCut=await page.evaluate(()=>project.cuts[0]);assert(savedCut.start<2.1&&savedCut.end>4.0);
+await page.locator('.cutblock').click({button:'right'});
+await page.getByRole('menuitem',{name:'Restore section',exact:true}).click();
+assert.equal(await page.locator('.cutblock').count(),0);
+await page.locator('#undo').click();assert.equal(await page.locator('.cutblock').count(),1);
+await page.locator('.cutblock').click({button:'right'});await page.getByRole('menuitem',{name:'Clear all cuts',exact:true}).click();assert.equal(await page.locator('.cutblock').count(),0);
+
+await page.screenshot({path:'build/ui-transform-qa.png'});
+
 await page.screenshot({path:'build/ui-qa.png'});
 await page.setViewportSize({width:1060,height:660});
 await page.locator('.canvas').click({button:'right'});
@@ -46,5 +79,5 @@ assert(menu&&menu.x>=0&&menu.y>=0&&menu.x+menu.width<=1060&&menu.y+menu.height<=
 await page.keyboard.press('Escape');
 assert.equal(await page.locator('#popupLayer').isHidden(),true);
 assert.equal(errors.length,0,errors.join('\n'));
-await browser.close();console.log('PASS: theme, icons, dropdown/keyboard, context menu zoom add/duplicate/remove/undo, preset, lightweight mode and viewport-safe menus; no JS exceptions.');
+await browser.close();console.log('PASS: theme, icons, dropdown/keyboard, context menu zoom add/duplicate/remove/undo, preset, lightweight mode and viewport-safe menus; eight-direction transform, move, aspect-lock final scrub position and integrated mark/restore/undo cuts; no JS exceptions.');
 })().catch(e=>{console.error(e);process.exit(1)});

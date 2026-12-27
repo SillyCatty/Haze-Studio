@@ -35,3 +35,9 @@ Explicit user-selected capture; local project folders under Videos/Haze Capture;
 
 ## Haze design system
 Graphite theme, pill controls, window chrome, custom dropdown/context menus, consistent vector icons and lightweight visual-effects mode match the Haze family. See [DESIGN.md](DESIGN.md). The optional UI test uses a mock native bridge, synthetic video and Playwright Core (`npm install --no-save playwright-core`, then `node tools/ui-test.cjs`; set `CHROME_EXE` if needed).
+
+### Timeline and frame transforms
+Scrub smoothly with coalesced preview seeks, drag the video within the output canvas, and resize from any of its eight handles. The Scene inspector offers exact X/Y/width/height in percent, free stretch, fit-inside or fill/crop, an optional aspect lock, and reset. The normalized frame geometry is saved in each project and used by the Rust exporter.
+
+### Editing, audio and captions
+Mark multiple removed ranges on the cut track, preview playback across them and restore them individually. Audio inspection includes a locally computed waveform and configurable quiet-segment suggestions; one click adds detected quiet periods as recoverable cuts. Import an existing SRT with preview and export retimed subtitle files or burn them into the final video; captions follow trim, speed, and removed intervals. Automatic speech transcription and direct webcam capture are still planned.
