@@ -59,3 +59,103 @@ body.lite .topbar,body.lite .viewpills,body.lite .recordpill,body.lite .popup-la
 #app{grid-template-rows:66px minmax(0,1fr) 242px 29px}.tracklabels{grid-template-rows:61px 51px 36px}.tracks{grid-template-rows:20px 57px 47px 31px}.cuttrack{position:relative;background:#141519;border-radius:7px;overflow:hidden;border:1px solid #ffffff0b}
 .cutblock{position:absolute;top:3px;bottom:3px;border-radius:5px;border:1px solid #ff7b8f4e;background:repeating-linear-gradient(135deg,#67323e 0 7px,#4c2630 7px 14px);color:#ffc7d0;font-size:10px;font-weight:650;min-width:8px;white-space:nowrap;overflow:hidden;padding:0 6px;justify-content:center;cursor:pointer;box-shadow:none}.cutblock:hover{background:#713442;box-shadow:none}.cutblock.selected{outline:2px solid #f1f1f3;outline-offset:-2px}.cut-anchor{position:absolute;top:0;bottom:0;width:2px;background:#ff7b8f;pointer-events:none;z-index:6}.cut-anchor::before{content:'Cut start';position:absolute;top:0;left:4px;padding:2px 6px;border-radius:4px;background:#513039;color:#ffc7d0;font-size:10px;white-space:nowrap}.cut-empty{display:flex;align-items:center;height:100%;padding-left:12px;color:#777b86;font-size:11px;pointer-events:none}.timeline-tools #markCut.marking{background:#75515a;color:#fff}
 @media(max-height:700px){#app{grid-template-rows:62px minmax(0,1fr) 207px 25px}.timeline{grid-template-rows:38px 1fr}.tracks{grid-template-rows:17px 45px 40px 26px;gap:5px}.tracklabels{grid-template-rows:48px 45px 28px}.trimshade{top:22px;height:45px}.timeline-tools button{padding:5px 8px}}
+
+/* Studio motion system: stable hit targets, bounded compositor animations, responsive chrome. */
+:root{--face:#292a30;--motion-fast:140ms;--motion-ui:220ms;--motion-panel:260ms;--motion-ease:cubic-bezier(.22,.74,.24,1)}
+#app{animation:studioEntrance var(--motion-panel) var(--motion-ease) both}
+@keyframes studioEntrance{from{opacity:0}to{opacity:1}}
+button{transition:background-color var(--motion-ui) var(--motion-ease),color var(--motion-fast),border-color var(--motion-fast),transform var(--motion-fast) var(--motion-ease)}
+button:not(:disabled):hover .i{transform:scale(1.075)}
+button:disabled,button:disabled:hover{opacity:.42;transform:none;box-shadow:none}
+button:disabled:hover .i{transform:none}
+.railbutton svg{transition:transform var(--motion-ui) var(--motion-ease)}
+.railbutton:hover:not(.active) svg{transform:scale(1.075)}
+.railbutton.active svg{transform:none}
+.railbutton.active{box-shadow:0 6px 13px #0005}
+.viewpills button.active,.playbar .playcenter .play{color:#111216}
+.playbar .playcenter .play:hover{background:white}
+.playbar .playcenter .play:active{transform:scale(.94)}
+.pane.show{animation:paneIn var(--motion-panel) var(--motion-ease) both}
+@keyframes paneIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.pane{overscroll-behavior:contain}
+.select-trigger{border-radius:11px;gap:6px;min-width:0;border-color:#ffffff20}
+.row>.select-trigger{min-width:0;max-width:70%;flex-shrink:1}
+.select-trigger[aria-expanded=false]:hover .i{transform:none}
+.select-trigger[aria-expanded=true]:hover .i{transform:rotate(180deg)}
+.popup-layer{animation:menuIn 210ms var(--motion-ease) both;transform-origin:var(--menu-origin,top left);max-height:min(62vh,calc(100vh - 16px));scrollbar-width:thin}
+.popup-layer.measuring{animation:none!important;visibility:hidden}
+.popup-layer.closing{animation:menuOut 160ms cubic-bezier(.4,0,.7,1) both;pointer-events:none}
+@keyframes menuIn{from{opacity:var(--open-opacity,0);transform:var(--open-transform,scale(.96) translateY(-4px))}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes menuOut{from{opacity:var(--close-opacity,1);transform:var(--close-transform,none)}to{opacity:0;transform:scale(.97) translateY(-3px)}}
+.popup-layer .menu-item{transition:background-color var(--motion-fast),color var(--motion-fast)}
+.popup-layer .menu-item:active{transform:none}
+.popup-layer .menu-item[aria-selected=true]{background:#ffffff1a}
+.popup-layer .menu-item:disabled,.popup-layer .menu-item:disabled:hover{opacity:.36;background:transparent;transform:none}
+.popup-layer .menu-item:focus-visible{outline:2px solid #f1f1f388;outline-offset:-2px}
+.swatch{transition:outline-color var(--motion-fast),box-shadow var(--motion-fast),filter var(--motion-fast);transform:none}
+.swatch:hover{transform:none;filter:brightness(1.2)}
+.swatch:active{transform:none;filter:brightness(1.3)}
+.toggle input:focus-visible,input[type=range]:focus-visible,.transform-layer:focus-visible{outline:2px solid #f1f1f3;outline-offset:3px}
+.toggle input{transition:background-color var(--motion-ui) var(--motion-ease)}
+.toggle input:after{transition:transform var(--motion-ui) var(--motion-ease),background-color var(--motion-fast)}
+.stage{transition:background-color var(--motion-ui),width var(--motion-panel) var(--motion-ease),height var(--motion-panel) var(--motion-ease),box-shadow var(--motion-ui)}
+.stage.transforming,.stage.adjusting,.stage.adjusting .frame{transition:none!important}
+.frame .video-inner{transition:width var(--motion-panel) var(--motion-ease),height var(--motion-panel) var(--motion-ease)}
+.stage.transforming .frame .video-inner,.stage.adjusting .frame .video-inner{transition:none}
+.transform-options:not(.hidden){animation:paneIn var(--motion-panel) var(--motion-ease) both}
+.zoomblock,.cutblock{transition:background-color var(--motion-fast),outline-color var(--motion-fast),border-color var(--motion-fast);transform:none!important}
+.zoomblock:hover,.cutblock:hover{filter:brightness(1.07)}
+.zoomblock:active{cursor:grabbing;transform:none}
+.playhead{will-change:auto}
+.tracks.scrubbing .playhead{will-change:transform}
+.modalback:not(.hidden){animation:backdropIn var(--motion-ui) var(--motion-ease) both}
+.modalback:not(.hidden)>.modal{animation:dialogIn var(--motion-panel) var(--motion-ease) both}
+@keyframes backdropIn{from{opacity:0}to{opacity:1}}
+@keyframes dialogIn{from{transform:translateY(7px) scale(.98);opacity:.2}to{transform:translateY(0) scale(1);opacity:1}}
+.gesture:not(.hidden),.recordpill:not(.hidden),.toast:not(.hidden){animation:panelIn var(--motion-ui) var(--motion-ease) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.recordpill .dot{animation:none}
+.recordpill:not(.hidden) .dot{animation:recordPulse 1.6s ease infinite}
+@keyframes recordPulse{0%,100%{opacity:1}50%{opacity:.55}}
+/* Keep elements noninteractive immediately while their final opacity is composited. */
+@supports(transition-behavior:allow-discrete){
+ .modalback,.gesture,.recordpill,.toast,.transform-options{transition:opacity 160ms var(--motion-ease),display 160ms allow-discrete;opacity:1}
+ .modalback.hidden,.gesture.hidden,.recordpill.hidden,.toast.hidden,.transform-options.hidden{opacity:0;pointer-events:none}
+}
+.modal{max-height:calc(100vh - 36px);overscroll-behavior:contain;scrollbar-width:thin}
+.topbar,.workbench,.actions,.timeline-inner{min-width:0}
+.actions{flex-shrink:0}
+.brand{overflow:hidden}
+.brand>div:not(.logo){flex-shrink:0}
+#projectTitle{min-width:0}
+.timeline-head{min-width:0}
+.timeline-title{flex-shrink:1;min-width:0}
+.timeline-title small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.timeline-tools{flex-shrink:0}
+.timeline-tools button:active,.viewpills button:active,.railbutton:active{transform:scale(.975)}
+.rail{overflow-y:auto;scrollbar-width:thin}
+.railbutton{flex-shrink:0}
+@media(max-width:1120px){
+ .topbar{margin-inline:9px;padding-inline:9px;gap:8px}.workbench{grid-template-columns:58px 214px minmax(0,1fr);padding-inline:9px;gap:8px}
+ .inspector{padding:12px}.panel-top{margin-bottom:13px;font-size:16px}
+ .actions{gap:4px}.actions>button{padding:7px 10px}.brand #projectTitle{max-width:100px}
+ .timeline{margin-inline:9px}.timeline-title{gap:8px}.timeline-tools{gap:6px}.timeline-tools button{padding-inline:8px}
+ .canvasarea{grid-template-rows:40px minmax(0,1fr) 44px}
+}
+@media(max-width:1000px){.brand .crumb,.brand #projectTitle{display:none}.workbench{grid-template-columns:54px 202px minmax(0,1fr)}.railbutton{width:48px}.actions>button{gap:4px;padding-inline:9px}.timeline-title small{max-width:150px}.timeline-tools button{padding-inline:7px}}
+@media(max-height:700px){.rail{gap:4px;padding-top:3px}.railbutton{padding-block:7px}.railbutton svg{height:20px;width:20px}.modal{max-height:calc(100vh - 24px);padding:18px}.panel-footer{padding-top:8px}}
+body.lite .modalback,body.lite .popup-layer,body.lite .recordpill{backdrop-filter:none}
+body.lite .modalback{background:#08090bc9}
+body.lite .modalback,body.lite .toast,body.lite .recordpill,body.lite .gesture,body.lite .transform-options,body.lite .popup-layer{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+/* The optional local caption editor uses the same inspector motion and contrast. */
+#hazeExtras .extras-caption-editor:not([hidden]){animation:paneIn var(--motion-panel) var(--motion-ease) both}
+#hazeExtras .extras-listitem{background:#24252a}
+#hazeExtras .extras-listitem:hover{background:#303137}
+#hazeExtras input[type=search]{background:#141519;border:1px solid #ffffff24;border-radius:10px;padding:8px;color:#f1f1f3;outline:none}
+#hazeExtras input[type=search]:focus-visible,#hazeExtras textarea:focus-visible{outline:2px solid #f1f1f3;outline-offset:2px}
+@supports(transition-behavior:allow-discrete){#hazeExtras .extras-caption-editor{transition:opacity 160ms var(--motion-ease),display 160ms allow-discrete;opacity:1}#hazeExtras .extras-caption-editor[hidden]{opacity:0;pointer-events:none}}
+body.lite #hazeExtras .extras-caption-editor{animation:none!important;transition:none!important}
+

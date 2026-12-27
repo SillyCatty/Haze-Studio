@@ -34,7 +34,32 @@
     }
   },
   "bundle": {
-    "active": false,
-    "icon": []
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "shortDescription": "Local-first screen recording and editing for Windows",
+    "windows": {
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "languages": [
+          "English"
+        ],
+        "displayLanguageSelector": false,
+        "installMode": "currentUser"
+      },
+      "webviewInstallMode": {
+        "silent": true,
+        "type": "downloadBootstrapper"
+      }
+    },
+    "targets": [
+      "nsis"
+    ],
+    "publisher": "SillyCatty",
+    "longDescription": "Haze Studio is a local-first screen recorder and editor, part of the Haze family.",
+    "active": true
   }
 }

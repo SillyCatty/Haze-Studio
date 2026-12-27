@@ -11,6 +11,7 @@ const project={schema:1,title:'Synthetic UI fixture',folder:'local-qa',source:'f
 window.__TAURI__={core:{convertFileSrc:p=>p,invoke:async(n,args)=>{if(n==='tool_check')return 'ffmpeg QA';if(n==='import_video'||n==='open_project')return JSON.parse(JSON.stringify(project));if(n==='thumbs')return [];if(n==='save_project')return;if(n==='list_sources')return[{id:1,kind:'window',name:'QA window',x:0,y:0,width:640,height:360}];if(n==='export_project')return 'synthetic.mp4';return null}},event:{listen:async()=>()=>{}},window:{getCurrentWindow:()=>({minimize:async()=>{},toggleMaximize:async()=>{},close:async()=>{}})}};
 },{source});
 await page.goto(pathToFileURL(path.resolve('ui','index.html')).href);
+await page.waitForTimeout(350);if(await page.locator('#recordModal').isVisible()){const skip=page.locator('#recordSkip');await (await skip.isVisible()?skip:page.locator('#closeModal')).click();await page.locator('#recordModal').waitFor({state:'hidden'})}
 await page.locator('#importVideo').click();
 await page.locator('#projectTitle').filter({hasText:'Synthetic UI fixture'}).waitFor();
 assert.equal(await page.locator('select.native-select').count(),await page.locator('.select-trigger').count());
@@ -77,7 +78,7 @@ await page.locator('.canvas').click({button:'right'});
 const menu=await page.locator('#popupLayer').boundingBox();
 assert(menu&&menu.x>=0&&menu.y>=0&&menu.x+menu.width<=1060&&menu.y+menu.height<=660);
 await page.keyboard.press('Escape');
-assert.equal(await page.locator('#popupLayer').isHidden(),true);
+await page.locator('#popupLayer').waitFor({state:'hidden'});assert.equal(await page.locator('#popupLayer').isHidden(),true);
 assert.equal(errors.length,0,errors.join('\n'));
 await browser.close();console.log('PASS: theme, icons, dropdown/keyboard, context menu zoom add/duplicate/remove/undo, preset, lightweight mode and viewport-safe menus; eight-direction transform, move, aspect-lock final scrub position and integrated mark/restore/undo cuts; no JS exceptions.');
 })().catch(e=>{console.error(e);process.exit(1)});

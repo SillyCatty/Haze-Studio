@@ -65,6 +65,10 @@ pub struct AudioAnalysis {
     pub audible_intervals: Vec<Interval>,
     pub track_index: usize,
     pub threshold_db: f64,
+    /// Peak and RMS are measured on decoded mono 8kHz samples, not true-peak values.
+    pub peak_amplitude: f64,
+    pub rms_amplitude: f64,
+    pub near_full_scale_ratio: f64,
 }
 
 /// Incrementally coalesce peak blocks, keeping memory proportional to requested bins
@@ -135,6 +139,9 @@ struct Analyzer {
     peaks: Peaks,
     total: u64,
     square_sum: f64,
+    total_square_sum: f64,
+    peak_amplitude: f64,
+    near_full_scale_samples: u64,
     window_count: usize,
     silence_start: Option<u64>,
     threshold_square: f64,
@@ -150,6 +157,9 @@ impl Analyzer {
             options,
             total: 0,
             square_sum: 0.0,
+            total_square_sum: 0.0,
+            peak_amplitude: 0.0,
+            near_full_scale_samples: 0,
             window_count: 0,
             silence_start: None,
             silences: Vec::new(),
@@ -160,6 +170,9 @@ impl Analyzer {
         let amplitude = f64::from(sample) / 32768.0;
         self.peaks.push(amplitude.abs() as f32);
         self.square_sum += amplitude * amplitude;
+        self.total_square_sum += amplitude * amplitude;
+        self.peak_amplitude = self.peak_amplitude.max(amplitude.abs());
+        if amplitude.abs() >= 0.99 { self.near_full_scale_samples += 1; }
         self.total += 1;
         self.window_count += 1;
         if self.window_count >= WINDOW_SAMPLES {
@@ -225,6 +238,9 @@ impl Analyzer {
             audible_intervals,
             track_index: self.options.track_index,
             threshold_db: self.options.threshold_db,
+            peak_amplitude: self.peak_amplitude,
+            rms_amplitude: (self.total_square_sum / self.total as f64).sqrt(),
+            near_full_scale_ratio: self.near_full_scale_samples as f64 / self.total as f64,
         })
     }
 }
@@ -486,6 +502,9 @@ mod tests {
         assert_eq!(result.waveform.len(), 192);
         assert_eq!(result.waveform[96], 0.0);
         assert_eq!(result.waveform[10], 0.25);
+        assert_eq!(result.peak_amplitude, 0.25);
+        assert!((result.rms_amplitude - (0.25 * (2f64 / 3.0).sqrt())).abs() < 1e-8);
+        assert_eq!(result.near_full_scale_ratio, 0.0);
     }
 
     #[test]
@@ -566,5 +585,6 @@ mod tests {
         assert_eq!(result.waveform[96], 0.0);
     }
 }
+
 
 
