@@ -11,3 +11,6 @@ Windows local development machine, FFmpeg 9.0.2 and Rust 1.98.0.
 This is development alpha source, not a fully validated release. Report reproducible defects with safe, non-sensitive test material.
 
 Companion: [Haze](https://github.com/imnotfisy/Haze).
+
+## Graphite UI validation
+A headless Chromium test with a mock Tauri bridge and synthetic WebM verified the Haze palette, icon controls, custom dropdown and Escape/focus restore, custom context menus, zoom duplication/removal/undo, style preset, lightweight mode and viewport-safe placement at 1060×660, with no JS exceptions. Actual WebView2 integration and real capture remain separate validation steps. UI idle work was reduced and thumbnails cached; CPU/RAM improvements have not been benchmarked.

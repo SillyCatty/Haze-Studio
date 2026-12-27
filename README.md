@@ -32,3 +32,6 @@ Explicit user-selected capture; local project folders under Videos/Haze Capture;
 
 ## Related project
 [Haze](https://github.com/imnotfisy/Haze) — the Windows game launcher. A separate opt-in replay add-on is being developed there.
+
+## Haze design system
+Graphite theme, pill controls, window chrome, custom dropdown/context menus, consistent vector icons and lightweight visual-effects mode match the Haze family. See [DESIGN.md](DESIGN.md). The optional UI test uses a mock native bridge, synthetic video and Playwright Core (`npm install --no-save playwright-core`, then `node tools/ui-test.cjs`; set `CHROME_EXE` if needed).
